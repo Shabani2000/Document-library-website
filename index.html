@@ -4,87 +4,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELIMU BORA</title>
+
+    <title>ELIMU BORA | Academic Resource Center</title>
+
+    <meta name="description" content="ELIMU BORA is an online academic resource center providing educational documents, notes, past papers and learning materials.">
+
+    <meta name="theme-color" content="#102a56">
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- HEADER -->
     <header>
         <h1>ELIMU BORA</h1>
-        <p>Your Online Document Center</p>
+        <p>Your Trusted Academic Resource Center</p>
     </header>
 
+    <!-- NAVIGATION -->
     <nav>
-        <a href="#">Home</a>
-        <a href="#">Documents</a>
-        <a href="#">Categories</a>
-        <a href="#">About Us</a>
+        <a href="#home">Home</a>
+        <a href="#documents">Documents</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About Us</a>
     </nav>
 
     <main>
-        <h2>Welcome to Document Library</h2>
-        <p>Find and download useful documents.</p>
 
-    <input
-    type="text"
-    id="searchInput"
-    placeholder="Search documents..."
-    onkeyup="searchDocuments()"
->
+        <!-- HERO SECTION -->
+        <section id="home">
+            <h2>Welcome to ELIMU BORA</h2>
+
+            <p>
+                Discover quality educational resources,
+                academic notes, past papers and useful
+                learning materials.
+            </p>
+
+            <a href="#documents" class="hero-button">
+                Explore Documents
+            </a>
+        </section>
 
         
+<!-- SEARCH SECTION -->
+<section id="search-section">
+    <h2>Find Learning Materials</h2>
 
-<h2>Upload Your Document</h2>
+    <p>Search educational resources from all education levels.</p>
 
-<div class="upload-section">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by document name..."
+        onkeyup="searchDocuments()"
+    >
 
-    <input type="text"
-           id="docName"
-           placeholder="Enter document name">
-
-    <input type="file"
-           id="docFile"
-           accept=".pdf,.doc,.docx">
-
-    <select id="docPrice">
-        <option value="Free">Free</option>
-        <option value="Paid">Paid</option>
+    <select id="levelFilter" onchange="filterDocuments()">
+        <option value="">All Education Levels</option>
+        <option value="Early Childhood">Early Childhood</option>
+        <option value="Primary">Primary Education</option>
+        <option value="O-Level">Secondary O-Level</option>
+        <option value="A-Level">Secondary A-Level</option>
+        <option value="Vocational">Vocational Training</option>
+        <option value="College">College</option>
+        <option value="University">University</option>
+        <option value="Other">Other Learning Materials</option>
     </select>
-<select id="docCategory">
-    <option value="">Choose Category</option>
-    <option value="Education">Education</option>
-    <option value="Business">Business</option>
-    <option value="Research">Research</option>
-    <option value="Employment">Employment</option>
-    <option value="Technology">Technology</option>
-</select>
-    <button onclick="uploadDocument()">
-        Upload Document
+
+    <input
+        type="text"
+        id="classFilter"
+        placeholder="Class / Form / Year..."
+        onkeyup="filterDocuments()"
+    >
+
+    <input
+        type="text"
+        id="subjectFilter"
+        placeholder="Search by subject..."
+        onkeyup="filterDocuments()"
+    >
+
+    <select id="typeFilter" onchange="filterDocuments()">
+        <option value="">All Document Types</option>
+        <option value="Notes">Notes</option>
+        <option value="Books">Books</option>
+        <option value="Past Papers">Past Papers</option>
+        <option value="Examinations">Examinations</option>
+        <option value="Assignments">Assignments</option>
+        <option value="Research">Research</option>
+        <option value="Modules">Modules</option>
+        <option value="Tutorials">Tutorials</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <button type="button" onclick="filterDocuments()">
+        Search Documents
     </button>
+</section>
 
-</div>
 
-<h2>Document Categories</h2>
+    
+              
 
-<div class="categories">
-    <div>Education</div>
-    <div>Business</div>
-    <div>Research</div>
-    <div>Employment</div>
-    <div>Technology</div>
-</div>
+        <!-- CATEGORIES -->
+        <section id="categories">
 
-<h2>Available Documents</h2>
+            <h2>Explore Document Categories</h2>
 
-<div id="documentsList" class="documents"></div>
-        </div>
+            <p>Find learning resources in different fields.</p>
+
+            <div class="categories">
+                <div>Education</div>
+                <div>Business</div>
+                <div>Research</div>
+                <div>Employment</div>
+                <div>Technology</div>
+            </div>
+
+        </section>
+
+        <!-- DOCUMENT LIBRARY -->
+        <section id="documents">
+
+            <h2>Available Documents</h2>
+
+            <p>Explore our collection of academic resources.</p>
+
+            <div id="documentsList" class="documents"></div>
+
+        </section>
+
+        <!-- ABOUT US -->
+        <section id="about">
+
+            <h2>About ELIMU BORA</h2>
+
+            <p>
+                ELIMU BORA is an online academic resource
+                platform designed to make educational
+                materials easier to find and access.
+            </p>
+
+        </section>
+
     </main>
 
-      <footer>
-        <p>© 2026 Document Library</p>
+    <!-- FOOTER -->
+    <footer>
+        <h3>ELIMU BORA</h3>
+
+        <p>Your Trusted Academic Resource Center</p>
+
+        <p>© 2026 ELIMU BORA. All Rights Reserved.</p>
     </footer>
 
+    <!-- SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- WEBSITE JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>

@@ -17,49 +17,95 @@
 
     <hr>
 
-    <h2>Upload New Document</h2>
+   
+<h2>Upload New Document</h2>
 
-    <form id="adminUploadForm">
+<form id="adminUploadForm">
 
-        <input
-            type="text"
-            id="adminDocName"
-            placeholder="Document Name"
-            required
-        >
+    <input
+        type="text"
+        id="adminDocName"
+        placeholder="Document Name"
+        required
+    >
 
-        <input
-            type="file"
-            id="adminDocFile"
-            required
-        >
+    <input
+        type="file"
+        id="adminDocFile"
+        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.jpg,.jpeg,.png"
+        required
+    >
 
-        <select id="adminPriceType" required>
-            <option value="Free">Free</option>
-            <option value="Paid">Paid</option>
-        </select>
-        <select id="adminDocCategory" required>
-    <option value="">Choose Category</option>
-    <option value="Education">Education</option>
-    <option value="Business">Business</option>
-    <option value="Research">Research</option>
-    <option value="Employment">Employment</option>
-    <option value="Technology">Technology</option>
-</select>
+    <select id="adminEducationLevel" required>
+        <option value="">Choose Education Level</option>
+        <option value="Early Childhood">Early Childhood</option>
+        <option value="Primary">Primary Education</option>
+        <option value="O-Level">Secondary O-Level</option>
+        <option value="A-Level">Secondary A-Level</option>
+        <option value="Vocational">Vocational Training</option>
+        <option value="College">College</option>
+        <option value="University">University</option>
+        <option value="Other">Other Learning Materials</option>
+    </select>
 
-        <input
-            type="number"
-            id="adminDocPrice"
-            placeholder="Price in TSh"
-            min="0"
-            value="0"
-        >
+    <input
+        type="text"
+        id="adminClassYear"
+        placeholder="Class / Form / Year"
+    >
 
-        <button type="submit">UPLOAD DOCUMENT</button>
+    <input
+        type="text"
+        id="adminSubject"
+        placeholder="Subject / Course"
+        required
+    >
 
-        <p id="uploadMessage"></p>
+    <select id="adminDocumentType" required>
+        <option value="">Choose Document Type</option>
+        <option value="Notes">Notes</option>
+        <option value="Books">Books</option>
+        <option value="Past Papers">Past Papers</option>
+        <option value="Examinations">Examinations</option>
+        <option value="Assignments">Assignments</option>
+        <option value="Research">Research</option>
+        <option value="Modules">Modules</option>
+        <option value="Tutorials">Tutorials</option>
+        <option value="Other">Other</option>
+    </select>
 
-    </form>
+    <textarea
+        id="adminDescription"
+        placeholder="Document Description"
+    ></textarea>
+
+    <select id="adminPriceType" required>
+        <option value="Free">Free</option>
+        <option value="Paid">Paid</option>
+    </select>
+
+    <select id="adminDocCategory" required>
+        <option value="">Choose Category</option>
+        <option value="Education">Education</option>
+        <option value="Business">Business</option>
+        <option value="Research">Research</option>
+        <option value="Employment">Employment</option>
+        <option value="Technology">Technology</option>
+    </select>
+
+    <input
+        type="number"
+        id="adminDocPrice"
+        placeholder="Price in TSh"
+        min="0"
+        value="0"
+    >
+
+    <button type="submit">UPLOAD DOCUMENT</button>
+
+    <p id="uploadMessage"></p>
+
+</form>
 
     <hr>
 

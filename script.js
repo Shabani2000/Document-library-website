@@ -30,7 +30,7 @@ async function loadDocuments() {
 
     const { data, error } = await db
         .from("documents")
-        .select("id, name, file_path, file_type, price_type, price, category")
+        .select("id, name, file_path, file_type, price_type, price, category, education_level, class_year, subject, document_type, description")
         .order("created_at", { ascending: false });
 
     if (error) {
@@ -84,6 +84,12 @@ async function loadDocuments() {
         data.forEach(doc => {
             const item = document.createElement("div");
             item.className = "document-card";
+            item.dataset.name = doc.name || "";
+item.dataset.level = doc.education_level || "";
+item.dataset.class = doc.class_year || "";
+item.dataset.subject = doc.subject || "";
+item.dataset.type = doc.document_type || "";
+item.dataset.description = doc.description || "";
 
             const heading = document.createElement("h3");
             heading.textContent = doc.name;
@@ -113,7 +119,22 @@ async function loadDocuments() {
                     ? "Price: Free"
                     : "Price: TSh " + doc.price;
 
-                info.append(title, type, price);
+            const level = document.createElement("p");
+level.textContent = "Education Level: " + (doc.education_level || "Not specified");
+
+const classYear = document.createElement("p");
+classYear.textContent = "Class / Form / Year: " + (doc.class_year || "Not specified");
+
+const subject = document.createElement("p");
+subject.textContent = "Subject: " + (doc.subject || "Not specified");
+
+const documentType = document.createElement("p");
+documentType.textContent = "Document Type: " + (doc.document_type || "Not specified");
+
+const description = document.createElement("p");
+description.textContent = "Description: " + (doc.description || "No description");
+
+info.append(title, type, level, classYear, subject, documentType, description, price);
 
                 if (doc.price_type === "Free") {
                     const download = document.createElement("button");
@@ -190,18 +211,49 @@ async function loadDocuments() {
 }
 
 
-// Kutafuta documents
 
-function searchDocuments() {
-    const input = document.getElementById("searchInput");
-    const filter = input.value.toLowerCase();
+
+// Kutafuta na kuchuja documents
+
+function filterDocuments() {
+
+    const getValue = (id) => {
+        return (document.getElementById(id)?.value || "")
+            .trim()
+            .toLowerCase();
+    };
+
+    const search = getValue("searchInput");
+    const level = getValue("levelFilter");
+    const classYear = getValue("classFilter");
+    const subject = getValue("subjectFilter");
+    const type = getValue("typeFilter");
 
     document.querySelectorAll(".document-card").forEach(card => {
-        card.style.display = card.textContent
-            .toLowerCase()
-            .includes(filter) ? "block" : "none";
+
+        const name = card.dataset.name || "";
+        const cardLevel = card.dataset.level || "";
+        const cardClass = card.dataset.class || "";
+        const cardSubject = card.dataset.subject || "";
+        const cardType = card.dataset.type || "";
+        const description = card.dataset.description || "";
+
+        const matches =
+            (name + " " + description + " " + cardSubject)
+                .toLowerCase().includes(search) &&
+            cardLevel.toLowerCase().includes(level) &&
+            cardClass.toLowerCase().includes(classYear) &&
+            cardSubject.toLowerCase().includes(subject) &&
+            cardType.toLowerCase().includes(type);
+
+        card.style.display = matches ? "" : "none";
     });
 }
+
+function searchDocuments() {
+    filterDocuments();
+}
+
 
 // Wageni hawaruhusiwi kupakia documents
 
@@ -405,6 +457,7 @@ function downloadApprovedDocument() {
 
 // ADMIN DOCUMENT UPLOAD SYSTEM
 
+
 const adminUploadForm = document.getElementById("adminUploadForm");
 
 if (adminUploadForm) {
@@ -416,10 +469,17 @@ if (adminUploadForm) {
         const priceType = document.getElementById("adminPriceType").value;
         const price = Number(document.getElementById("adminDocPrice").value);
         const category = document.getElementById("adminDocCategory").value;
+
+        const educationLevel = document.getElementById("adminEducationLevel").value;
+        const classYear = document.getElementById("adminClassYear").value.trim();
+        const subject = document.getElementById("adminSubject").value.trim();
+        const documentType = document.getElementById("adminDocumentType").value;
+        const description = document.getElementById("adminDescription").value.trim();
+
         const message = document.getElementById("uploadMessage");
 
-        if (!name || !file || !category) {
-            message.textContent = "Jaza jina, chagua file na category.";
+        if (!name || !file || !category || !educationLevel || !subject || !documentType) {
+            message.textContent = "Tafadhali jaza sehemu zote zinazohitajika.";
             return;
         }
 
@@ -430,8 +490,13 @@ if (adminUploadForm) {
             return;
         }
 
-        if (priceType === "Paid" && price <= 0) {
+        if (priceType === "Paid" && (!Number.isFinite(price) || price <= 0)) {
             message.textContent = "Weka bei sahihi.";
+            return;
+        }
+
+        if (priceType === "Free" && price < 0) {
+            message.textContent = "Bei si sahihi.";
             return;
         }
 
@@ -456,19 +521,28 @@ if (adminUploadForm) {
                 file_type: file.name.split(".").pop().toUpperCase(),
                 price_type: priceType,
                 price: priceType === "Free" ? 0 : price,
-                category: category
+                category: category,
+                education_level: educationLevel,
+                class_year: classYear,
+                subject: subject,
+                document_type: documentType,
+                description: description
             }]);
 
         if (insertError) {
+            await db.storage.from("documents").remove([filePath]);
             message.textContent = "Database error: " + insertError.message;
             return;
         }
 
         message.textContent = "Document uploaded successfully!";
+
         adminUploadForm.reset();
         loadDocuments();
     });
 }
+
+
 
 
 async function deleteDocument(id) {
