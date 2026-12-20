@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Document Library</h1>
+        <p>Your Online Document Center</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Documents</a>
+        <a href="#">Categories</a>
+        <a href="#">About Us</a>
+    </nav>
+
+    <main>
+        <h2>Welcome to Document Library</h2>
+        <p>Find and download useful documents.</p>
+
+    <input
+    type="text"
+    id="searchInput"
+    placeholder="Search documents..."
+    onkeyup="searchDocuments()"
+>
+
+        
+
+<h2>Upload Your Document</h2>
+
+<div class="upload-section">
+
+    <input type="text"
+           id="docName"
+           placeholder="Enter document name">
+
+    <input type="file"
+           id="docFile"
+           accept=".pdf,.doc,.docx">
+
+    <select id="docPrice">
+        <option value="Free">Free</option>
+        <option value="Paid">Paid</option>
+    </select>
+<select id="docCategory">
+    <option value="">Choose Category</option>
+    <option value="Education">Education</option>
+    <option value="Business">Business</option>
+    <option value="Research">Research</option>
+    <option value="Employment">Employment</option>
+    <option value="Technology">Technology</option>
+</select>
+    <button onclick="uploadDocument()">
+        Upload Document
+    </button>
+
+</div>
+
+<h2>Document Categories</h2>
+
+<div class="categories">
+    <div>Education</div>
+    <div>Business</div>
+    <div>Research</div>
+    <div>Employment</div>
+    <div>Technology</div>
+</div>
+
+<h2>Available Documents</h2>
+
+<div id="documentsList" class="documents"></div>
+        </div>
+    </main>
+
+      <footer>
+        <p>© 2026 Document Library</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

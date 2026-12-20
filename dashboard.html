@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <h1>Document Library</h1>
+    <h2>Admin Dashboard</h2>
+
+    <button id="logoutButton">LOGOUT</button>
+
+    <hr>
+
+    <h2>Upload New Document</h2>
+
+    <form id="adminUploadForm">
+
+        <input
+            type="text"
+            id="adminDocName"
+            placeholder="Document Name"
+            required
+        >
+
+        <input
+            type="file"
+            id="adminDocFile"
+            required
+        >
+
+        <select id="adminPriceType" required>
+            <option value="Free">Free</option>
+            <option value="Paid">Paid</option>
+        </select>
+        <select id="adminDocCategory" required>
+    <option value="">Choose Category</option>
+    <option value="Education">Education</option>
+    <option value="Business">Business</option>
+    <option value="Research">Research</option>
+    <option value="Employment">Employment</option>
+    <option value="Technology">Technology</option>
+</select>
+
+        <input
+            type="number"
+            id="adminDocPrice"
+            placeholder="Price in TSh"
+            min="0"
+            value="0"
+        >
+
+        <button type="submit">UPLOAD DOCUMENT</button>
+
+        <p id="uploadMessage"></p>
+
+    </form>
+
+    <hr>
+
+    <h2>Manage Documents</h2>
+
+    <div id="adminDocuments">
+        Loading documents...
+    </div>
+
+    <hr>
+
+    <h2>Payment Requests</h2>
+
+    <div id="requests">
+        Loading payment requests...
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
