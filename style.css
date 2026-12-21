@@ -279,3 +279,47 @@ footer a:hover {
     color: #ffd166;
     text-decoration: underline;
 }
+/* SOCIAL MEDIA LINKS */
+.social-media {
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 20px;
+}
+
+.social-media h3 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.social-media a {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: #1877F2;
+    padding: 10px 18px;
+    margin: 6px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.social-media a:hover {
+    transform: translateY(-4px);
+    opacity: 0.85;
+}
+
+.social-media a[href*="youtube"] {
+    background: #FF0000;
+}
+
+.social-media a[href*="instagram"] {
+    background: #C13584;
+}
+
+.social-media a[href*="facebook"] {
+    background: #1877F2;
+}
+
+.social-media a[href*="tiktok"] {
+    background: #111111;
+}
