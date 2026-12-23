@@ -93,33 +93,57 @@ item.dataset.description = doc.description || "";
 
             const heading = document.createElement("h3");
             heading.textContent = doc.name;
-            // PDF DOCUMENT PREVIEW
+           // PDF FIRST-PAGE IMAGE PREVIEW
 const preview = document.createElement("div");
 preview.className = "document-preview";
 
-if (doc.file_type === "PDF") {
-    const loading = document.createElement("p");
-    loading.textContent = "Loading preview...";
-    preview.appendChild(loading);
+if ((doc.file_type || "").toUpperCase() === "PDF") {
+    preview.textContent = "Loading preview...";
 
     db.storage
         .from("documents")
         .createSignedUrl(doc.file_path, 3600)
-        .then(({ data: fileData, error }) => {
+        .then(async ({ data: fileData, error }) => {
             if (error || !fileData) {
                 preview.textContent = "Preview unavailable";
                 return;
             }
 
-            const pdf = document.createElement("iframe");
-            pdf.src = fileData.signedUrl + "#page=1&toolbar=0&navpanes=0";
-            pdf.title = "Preview of " + doc.name;
+            try {
+                const pdf = await pdfjsLib.getDocument(fileData.signedUrl).promise;
+                const page = await pdf.getPage(1);
 
-            preview.innerHTML = "";
-            preview.appendChild(pdf);
+                const baseViewport = page.getViewport({ scale: 1 });
+                const scale = Math.min(
+                    240 / baseViewport.width,
+                    280 / baseViewport.height
+                );
+
+                const viewport = page.getViewport({ scale });
+
+                const canvas = document.createElement("canvas");
+                const context = canvas.getContext("2d");
+
+                canvas.width = Math.ceil(viewport.width);
+                canvas.height = Math.ceil(viewport.height);
+                canvas.style.width = "100%";
+                canvas.style.height = "100%";
+
+                preview.innerHTML = "";
+                preview.appendChild(canvas);
+
+                await page.render({
+                    canvasContext: context,
+                    viewport: viewport
+                }).promise;
+
+            } catch (e) {
+                console.error("PDF preview error:", e);
+                preview.textContent = "Preview unavailable";
+            }
         });
 } else {
-    preview.textContent = doc.file_type + " DOCUMENT";
+    preview.textContent = "Word preview coming soon";
 }
 
             const details = document.createElement("button");
