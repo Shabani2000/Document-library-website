@@ -93,6 +93,34 @@ item.dataset.description = doc.description || "";
 
             const heading = document.createElement("h3");
             heading.textContent = doc.name;
+            // PDF DOCUMENT PREVIEW
+const preview = document.createElement("div");
+preview.className = "document-preview";
+
+if (doc.file_type === "PDF") {
+    const loading = document.createElement("p");
+    loading.textContent = "Loading preview...";
+    preview.appendChild(loading);
+
+    db.storage
+        .from("documents")
+        .createSignedUrl(doc.file_path, 3600)
+        .then(({ data: fileData, error }) => {
+            if (error || !fileData) {
+                preview.textContent = "Preview unavailable";
+                return;
+            }
+
+            const pdf = document.createElement("iframe");
+            pdf.src = fileData.signedUrl + "#page=1&toolbar=0&navpanes=0";
+            pdf.title = "Preview of " + doc.name;
+
+            preview.innerHTML = "";
+            preview.appendChild(pdf);
+        });
+} else {
+    preview.textContent = doc.file_type + " DOCUMENT";
+}
 
             const details = document.createElement("button");
             details.textContent = "VIEW DETAILS";
@@ -204,7 +232,7 @@ info.append(title, type, level, classYear, subject, documentType, description, p
                 item.appendChild(info);
             };
 
-            item.append(heading, details);
+item.append(preview, heading, details);
             publicContainer.appendChild(item);
         });
     }
