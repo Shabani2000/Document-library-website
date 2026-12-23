@@ -323,3 +323,41 @@ footer a:hover {
 .social-media a[href*="tiktok"] {
     background: #111111;
 }
+/* DOCUMENT PREVIEW DESIGN */
+
+.document-card {
+    width: 250px;
+    background: #ffffff;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    padding: 15px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.document-preview {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    background: #f5f7fb;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.document-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.document-preview iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.document-card h3 {
+    color: #102a56;
+    font-size: 17px;
+}
